@@ -1,0 +1,486 @@
+import {
+  DayOfWeek,
+  DayPlanState,
+  DetectedIngredient,
+  GoalType,
+  GroceryCategory,
+  GroceryItem,
+  MacroPreset,
+  MealOption,
+  MealSlot,
+  PantryItem,
+  RescueMeal,
+  UserProfile,
+} from '../types';
+
+export const STITCH_IMAGES = {
+  pantryCounter:
+    'https://lh3.googleusercontent.com/aida/ALJJyrDXVQyEgOlyaVdR3iH_MpM3yL8oJe44sjhusHrwxLdMNOLTQ8PhFtIzt8Ytd1LTOlkB0PD2Nm4TViVYIQWuOqitbSvs8dCByt8kCfJPkQR0eTvMPuk8AXveWGuLegFIf-ixzMWCmmpbHWsBzIiWCfgQaGIRAsllFqkUW0-KEgDyc3AzpkcSHU1DpRRCFAAR05WE9o73F52WwhIFwawPEy6g4nEjqh50motg7efZHlT--7HPkYCJRp5n',
+  ragiChilla:
+    'https://lh3.googleusercontent.com/aida/ALJJyrCB7rExRF_dL8caQ0qUo-app2w73oZPXpii6yWQ_Sk9JmHlOE8ry7_2rOISvJBdm0N1hXOqgLEMYqKXj9I8yE8hnaDmyv586VwNrsMLe45B0BhEmTG9EOUCPhyd4G7cnb95ellVuzkkubNY2UrYcBgPVOCrcd2xNER7zImCjogdKqYPYDJVv9xRI0YPdIIEtZnrhRpYDNItGpuj16_9rK8oPorr2QdMiiuCsx6v07WBk6uOki4',
+  milletKhichdi:
+    'https://lh3.googleusercontent.com/aida/ALJJyrCqz7uRkjP5PAZ8s9sNO5L8SJ3p4IZXmfMC-r1vM24OloUz_0Ne8p0wnLciylv0L9tuEI7zDBOsqY0zLBL7KJ1C5UcI_I_AkIQEGCuz4UstKoytLo2SJ3oCrUNLS2UBhHsfVXgQgn0G4Dr4_-uFE_3YUbpOnvkxMGbaADqlkY8gsBFYHPJ51foxzsDHuju-Y-H4zw1KBCaMQpRM9Uzlsea7hrgAK9gPvw3KFoEMWW8PP4QG52XOzacl',
+  spicedMakhana:
+    'https://lh3.googleusercontent.com/aida/ALJJyrB-BbOeJ_gD83MoCZa0dI9sarVvnSJYl512OmtAXKCyoUh52F6vtxgmugh6dkTe-JN3SZ3oSTqlROtvL7tWi7CqxjRdTsGsvXGs6ONv6BYS44Fy9GrI0dgvafSo3cAL8hjbaR0ax6ZotKUy7_LSDTEf4icD6A3s-K4gb5udnBBWUctFINmDkesXg42xSqY8x5x2_u8LINAeKSx0GVSHyX7-L61FMjJLll7nLChlrdZD4jgoa-k_4SuN',
+  paneerWrap:
+    'https://lh3.googleusercontent.com/aida/ALJJyrC5CiaG3bcdd743Z3_rRGIDBNpy0jUgkk7zALBwxdIj5RxyAsUwN75cMsx9aJDOScUI5NvJADa0PwIdJju3vPMTlyQI5YU8dNwu0lF5dcIymXxIGgTHxQ_yMQsEsdQLDavovthyXf4z4ky-2RIwJORSIpR7oF37kxlU9KhihzVfC8Dr7HEwaKStGryXhJeImj5wgnwIYGacn50M3sHiFYqpvA9Yfu0dHLoFRtaCIFtoZthQUk4',
+};
+
+export const MACRO_PRESETS: Record<GoalType, MacroPreset> = {
+  'Fat Loss': { kcal: 1750, p: 125, c: 175, f: 58, pPct: 29, cPct: 40, fPct: 31 },
+  'Muscle Gain': { kcal: 2350, p: 142, c: 295, f: 67, pPct: 24, cPct: 50, fPct: 26 },
+  Maintenance: { kcal: 2050, p: 115, c: 255, f: 64, pPct: 22, cPct: 50, fPct: 28 },
+  'Steady Energy': { kcal: 1950, p: 105, c: 245, f: 62, pPct: 22, cPct: 50, fPct: 28 },
+};
+
+export const ALL_STAPLES = [
+  'Millets (Foxtail / Ragi)',
+  'Lentils & Dal',
+  'Rolled Oats',
+  'Brown / White Rice',
+  'Local Seasonal Veg',
+];
+
+export const DAYS_OF_WEEK: DayOfWeek[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+export const MEAL_SLOTS: MealSlot[] = ['Breakfast', 'Lunch', 'Snack', 'Dinner'];
+
+export const DEFAULT_PROFILE: UserProfile = {
+  goal: 'Steady Energy',
+  diet: 'Vegetarian',
+  staples: ['Millets (Foxtail / Ragi)', 'Lentils & Dal', 'Rolled Oats', 'Local Seasonal Veg'],
+  allergies: 'Peanuts, brinjal',
+  timeLimit: '30 min',
+  servings: 2,
+  budget: 'Balanced',
+  onboarded: true,
+};
+
+export const MEAL_OPTIONS: Record<MealSlot, MealOption[]> = {
+  Breakfast: [
+    {
+      id: 'b-ragi-chilla',
+      name: 'Ragi & Spinach Savory Chilla',
+      kcal: 390,
+      p: 18,
+      c: 52,
+      f: 11,
+      time: '15m',
+      batch: 'Ragi batter',
+      badge: '100% Match',
+      img: STITCH_IMAGES.ragiChilla,
+      tags: ['High Fiber', 'Crispy'],
+      ingredients: ['Ragi Flour', 'Baby Spinach', 'Tomatoes', 'Curd / Yogurt'],
+      tip: 'Whisk curd into ragi flour for a softer, crisp-edged crepe without eggs.',
+      timerSeconds: 180,
+      steps: [
+        'Whisk ragi flour, finely chopped spinach, tomato, and curd into a smooth batter.',
+        'Heat a lightly oiled tawa on medium flame and spread a thin ladle of batter.',
+        'Cook 3 minutes per side until crisp at the edges, then serve warm.',
+      ],
+    },
+    {
+      id: 'b-oats-bowl',
+      name: 'Rolled Oats & Banana Chia Bowl',
+      kcal: 410,
+      p: 16,
+      c: 61,
+      f: 12,
+      time: '10m',
+      batch: 'Soaked oats',
+      badge: '100% Match',
+      img: STITCH_IMAGES.pantryCounter,
+      tags: ['Low Energy', 'No-Cook'],
+      ingredients: ['Rolled Oats', 'Ripe Banana', 'Chia Seeds', 'Curd / Yogurt'],
+      tip: 'Soak oats in warm milk or curd for 5 minutes for instant creamy texture.',
+      timerSeconds: 300,
+      steps: [
+        'Combine rolled oats, sliced banana, and chia seeds in a bowl.',
+        'Stir in curd or warm milk with a pinch of cinnamon.',
+        'Rest 5 minutes to thicken and top with crushed toasted nuts if available.',
+      ],
+    },
+  ],
+  Lunch: [
+    {
+      id: 'l-millet-khichdi',
+      name: 'Foxtail Millet Spinach Khichdi',
+      kcal: 540,
+      p: 24,
+      c: 76,
+      f: 15,
+      time: '20m',
+      batch: 'Cooked millet base',
+      badge: 'Expiring: Spinach',
+      img: STITCH_IMAGES.milletKhichdi,
+      tags: ['Batch-Prep', '1-Pot'],
+      ingredients: ['Foxtail Millet', 'Yellow Moong Dal', 'Baby Spinach', 'Tomatoes'],
+      tip: 'Swap yellow moong dal with masoor dal or cooked chickpeas if on hand.',
+      timerSeconds: 480,
+      steps: [
+        'Rinse foxtail millet and moong dal; sauté cumin, tomato, and turmeric in 1 tsp ghee.',
+        'Add millet, dal, and 3× warm water; simmer covered until soft and glossy.',
+        'Fold in chopped baby spinach right off the flame so it wilts gently.',
+      ],
+    },
+    {
+      id: 'l-moong-bowl',
+      name: 'Moong Dal & Roasted Veg Bowl',
+      kcal: 520,
+      p: 26,
+      c: 68,
+      f: 14,
+      time: '25m',
+      batch: 'Boiled moong base',
+      badge: '26g Protein',
+      img: STITCH_IMAGES.pantryCounter,
+      tags: ['Study Sprint', 'Light'],
+      ingredients: ['Yellow Moong Dal', 'Tomatoes', 'Bell Pepper', 'Lemon'],
+      tip: 'Batch-boil moong dal on Sunday to assemble this bowl in under 10 minutes.',
+      timerSeconds: 360,
+      steps: [
+        'Toss chopped seasonal veggies with olive oil, salt, and roasted cumin in a pan.',
+        'Warm cooked moong dal gently with a splash of water and black pepper.',
+        'Layer vegetables over dal and finish with fresh lemon juice.',
+      ],
+    },
+  ],
+  Snack: [
+    {
+      id: 's-makhana',
+      name: 'Spiced Curd & Roasted Makhana',
+      kcal: 240,
+      p: 12,
+      c: 26,
+      f: 9,
+      time: '5m',
+      batch: 'None',
+      badge: '100% Match',
+      img: STITCH_IMAGES.spicedMakhana,
+      tags: ['Crunch', 'Probiotic'],
+      ingredients: ['Makhana (Fox Nuts)', 'Curd / Yogurt', 'Roasted Cumin'],
+      tip: 'Dry-roast makhana on low heat for 4 minutes until crisp between your fingers.',
+      timerSeconds: 240,
+      steps: [
+        'Dry-roast makhana with 1/2 tsp ghee until crunchy and lightly golden.',
+        'Dust with roasted cumin, black salt, and mild chili powder.',
+        'Serve alongside chilled whipped curd with finely diced cucumber or mint.',
+      ],
+    },
+    {
+      id: 's-smoothie',
+      name: 'Banana & Curd Protein Smoothie',
+      kcal: 260,
+      p: 15,
+      c: 38,
+      f: 5,
+      time: '5m',
+      batch: 'None',
+      badge: 'Post-Workout',
+      img: STITCH_IMAGES.spicedMakhana,
+      tags: ['Fast', 'Sweet'],
+      ingredients: ['Ripe Banana', 'Curd / Yogurt', 'Rolled Oats'],
+      tip: 'Freeze ripe banana slices ahead for a thick milkshake consistency.',
+      timerSeconds: 120,
+      steps: [
+        'Add ripe banana, thick curd, and 2 tbsp rolled oats to a blender.',
+        'Add a pinch of cardamom and cold water or milk to reach desired thickness.',
+        'Blend 45 seconds until silky and pour immediately.',
+      ],
+    },
+  ],
+  Dinner: [
+    {
+      id: 'd-paneer-wrap',
+      name: 'Paneer Tikka & Millet Roti Wrap',
+      kcal: 620,
+      p: 34,
+      c: 58,
+      f: 22,
+      time: '25m',
+      batch: 'Chopped veg base',
+      badge: '34g Protein',
+      img: STITCH_IMAGES.paneerWrap,
+      tags: ['High Protein', 'Balanced'],
+      ingredients: ['Paneer', 'Millet Roti', 'Bell Pepper', 'Curd / Yogurt'],
+      tip: 'Sear marinated paneer on a cast-iron tawa for smoky edges without an oven.',
+      timerSeconds: 300,
+      steps: [
+        'Toss cubed paneer and peppers in curd, turmeric, paprika, and ginger-garlic paste.',
+        'Sear on a hot greased tawa for 4–5 minutes turning once until lightly charred.',
+        'Wrap in a warm millet roti with sliced onions and mint-curd chutney.',
+      ],
+    },
+    {
+      id: 'd-lentil-soup',
+      name: 'Warm Lentil & Tomato Soup + Toast',
+      kcal: 510,
+      p: 24,
+      c: 64,
+      f: 14,
+      time: '15m',
+      batch: 'Boiled moong base',
+      badge: 'Expiring: Tomato',
+      img: STITCH_IMAGES.milletKhichdi,
+      tags: ['Light Night', '1-Pan'],
+      ingredients: ['Tomatoes', 'Yellow Moong Dal', 'Sourdough / Whole Wheat Bread'],
+      tip: 'Blend half the cooked lentils right in the pot to make it velvety with zero cream.',
+      timerSeconds: 420,
+      steps: [
+        'Simmer chopped tomatoes and boiled moong dal with garlic and black pepper for 7 minutes.',
+        'Lightly mash or blend half the pot for body and finish with a drizzle of ghee.',
+        'Serve piping hot with toasted whole-grain bread.',
+      ],
+    },
+  ],
+};
+
+export function createInitialWeeklyPlan(): Record<DayOfWeek, DayPlanState> {
+  const createDay = (overrides?: Partial<DayPlanState>): DayPlanState => ({
+    mood: 'Normal',
+    outsideDinner: false,
+    outsideKcal: 650,
+    indices: { Breakfast: 0, Lunch: 0, Snack: 0, Dinner: 0 },
+    customMeals: {},
+    adherence: { Breakfast: '', Lunch: '', Snack: '', Dinner: '' },
+    flavor: {},
+    ...overrides,
+  });
+
+  return {
+    Mon: createDay({
+      adherence: {
+        Breakfast: 'Ate as planned',
+        Lunch: 'Ate as planned',
+        Snack: 'Ate as planned',
+        Dinner: 'Ate as planned',
+      },
+      flavor: { Lunch: 'up', Dinner: 'up' },
+    }),
+    Tue: createDay({
+      indices: { Breakfast: 1, Lunch: 0, Snack: 0, Dinner: 1 },
+      adherence: {
+        Breakfast: 'Ate as planned',
+        Lunch: 'Ate as planned',
+        Snack: 'Modified',
+        Dinner: 'Ate as planned',
+      },
+      flavor: { Breakfast: 'up' },
+    }),
+    Wed: createDay({
+      indices: { Breakfast: 0, Lunch: 1, Snack: 1, Dinner: 0 },
+      adherence: {
+        Breakfast: 'Ate as planned',
+        Lunch: 'Ate as planned',
+        Snack: 'Ate as planned',
+        Dinner: 'Ate as planned',
+      },
+      flavor: { Dinner: 'up' },
+    }),
+    Thu: createDay({
+      adherence: {
+        Breakfast: 'Ate as planned',
+        Lunch: '',
+        Snack: '',
+        Dinner: '',
+      },
+    }),
+    Fri: createDay({
+      indices: { Breakfast: 1, Lunch: 0, Snack: 0, Dinner: 0 },
+      mood: 'Study Sprint',
+    }),
+    Sat: createDay({
+      indices: { Breakfast: 0, Lunch: 1, Snack: 1, Dinner: 0 },
+      mood: 'Post-Workout',
+    }),
+    Sun: createDay({
+      indices: { Breakfast: 1, Lunch: 0, Snack: 0, Dinner: 1 },
+      mood: 'Low Energy',
+    }),
+  };
+}
+
+export const INITIAL_DETECTED_INGREDIENTS: DetectedIngredient[] = [
+  { name: 'Foxtail Millet', conf: '94%' },
+  { name: 'Ragi Flour', conf: '88%' },
+  { name: 'Spinach', conf: '91%' },
+  { name: 'Banana', conf: '96%' },
+  { name: 'Tomato', conf: '89%' },
+];
+
+export const INITIAL_RESCUE_MEALS: RescueMeal[] = [
+  {
+    id: 'rescue-ragi-chilla',
+    name: 'Ragi & Spinach Tawa Chilla',
+    badge: '100% Pantry Match',
+    badgeTone: 'primary',
+    time: '15 min',
+    kcal: 390,
+    protein: 18,
+    carbs: 52,
+    fats: 11,
+    tip: 'Tip: Whisk curd into ragi flour for a softer, crisp-edged crepe without eggs.',
+    img: STITCH_IMAGES.ragiChilla,
+    slot: 'Breakfast',
+    timerSeconds: 180,
+    steps: [
+      'Whisk ragi flour, finely chopped spinach, tomato, and curd into a smooth batter.',
+      'Heat a lightly oiled tawa on medium flame and spread a thin ladle of batter.',
+      'Cook 3 minutes per side until crisp at the edges, then serve warm.',
+    ],
+  },
+  {
+    id: 'rescue-millet-khichdi',
+    name: 'Foxtail Millet Spinach Khichdi',
+    badge: 'Missing 1 Staple: Moong',
+    badgeTone: 'tertiary',
+    time: '22 min',
+    kcal: 480,
+    protein: 22,
+    carbs: 64,
+    fats: 14,
+    tip: 'Substitution: Swap yellow moong dal with masoor dal or cooked chickpeas if on hand.',
+    img: STITCH_IMAGES.milletKhichdi,
+    slot: 'Lunch',
+    timerSeconds: 300,
+    steps: [
+      'Rinse foxtail millet and dal; temper cumin, diced tomato, and turmeric in a deep pan.',
+      'Pour in 3× warm water and simmer covered until fluffy and creamy.',
+      'Fold in chopped spinach off the flame so it retains vibrant green color.',
+    ],
+  },
+  {
+    id: 'rescue-ragi-porridge',
+    name: 'Warm Banana Ragi Porridge',
+    badge: 'Fastest: 7 Min',
+    badgeTone: 'secondary',
+    time: '7 min',
+    kcal: 340,
+    protein: 14,
+    carbs: 56,
+    fats: 6,
+    tip: 'Tip: Mash ripe banana directly into warm ragi slurry for zero added sugar.',
+    img: STITCH_IMAGES.pantryCounter,
+    slot: 'Snack',
+    timerSeconds: 240,
+    steps: [
+      'Whisk 3 tbsp ragi flour into cold water until completely lump-free.',
+      'Cook on gentle heat stirring continuously for 4 minutes until glossy and thick.',
+      'Mash ripe banana right into the bowl and finish with a pinch of cardamom.',
+    ],
+  },
+];
+
+export const INITIAL_PANTRY_ITEMS: PantryItem[] = [
+  {
+    id: 'p-spinach',
+    name: 'Baby Spinach',
+    category: 'Produce',
+    quantity: '1 bunch (200g)',
+    daysLeft: 1,
+    notes: 'Prioritized in Lunch Khichdi',
+  },
+  {
+    id: 'p-tomato',
+    name: 'Tomatoes',
+    category: 'Produce',
+    quantity: '4 medium',
+    daysLeft: 2,
+    notes: 'Use for soup or chilla batter',
+  },
+  {
+    id: 'p-curd',
+    name: 'Curd / Yogurt',
+    category: 'Dairy & Protein',
+    quantity: '400g tub',
+    daysLeft: 3,
+  },
+  {
+    id: 'p-banana',
+    name: 'Ripe Bananas',
+    category: 'Produce',
+    quantity: '3 pcs',
+    daysLeft: 3,
+    notes: 'Great for porridge or smoothie',
+  },
+  {
+    id: 'p-paneer',
+    name: 'Fresh Paneer',
+    category: 'Dairy & Protein',
+    quantity: '200g block',
+    daysLeft: 4,
+    notes: 'For Dinner Tikka Wrap',
+  },
+  {
+    id: 'p-bellpepper',
+    name: 'Bell Peppers',
+    category: 'Produce',
+    quantity: '2 pcs',
+    daysLeft: 5,
+  },
+  {
+    id: 'p-makhana',
+    name: 'Makhana (Fox Nuts)',
+    category: 'Snacks & Staples',
+    quantity: '150g pack',
+    daysLeft: 60,
+  },
+  {
+    id: 'p-ragi',
+    name: 'Ragi Flour',
+    category: 'Grains & Lentils',
+    quantity: '500g jar',
+    daysLeft: 90,
+  },
+  {
+    id: 'p-oats',
+    name: 'Rolled Oats',
+    category: 'Grains & Lentils',
+    quantity: '600g canister',
+    daysLeft: 100,
+  },
+  {
+    id: 'p-millet',
+    name: 'Foxtail Millet',
+    category: 'Grains & Lentils',
+    quantity: '750g jar',
+    daysLeft: 120,
+  },
+  {
+    id: 'p-moong',
+    name: 'Yellow Moong Dal',
+    category: 'Grains & Lentils',
+    quantity: '500g jar',
+    daysLeft: 150,
+  },
+];
+
+export const INITIAL_GROCERY_ITEMS: GroceryItem[] = [
+  { id: 'g-moong', name: 'Yellow Moong Dal (top-up)', category: 'Grains & Lentils', quantity: '500g', checked: false, source: 'plan' },
+  { id: 'g-chia', name: 'Chia Seeds', category: 'Grains & Lentils', quantity: '100g', checked: false, source: 'plan' },
+  { id: 'g-roti', name: 'Whole Millet Rotis', category: 'Grains & Lentils', quantity: '1 pack (8 pcs)', checked: false, source: 'plan' },
+  { id: 'g-mint', name: 'Fresh Mint & Coriander', category: 'Fresh Produce', quantity: '2 bunches', checked: false, source: 'plan' },
+  { id: 'g-lemon', name: 'Lemons', category: 'Fresh Produce', quantity: '4 pcs', checked: true, source: 'plan' },
+  { id: 'g-onions', name: 'Red Onions', category: 'Fresh Produce', quantity: '1 kg', checked: false, source: 'plan' },
+  { id: 'g-garlic', name: 'Ginger & Garlic Paste', category: 'Spices & Basics', quantity: '1 jar', checked: false, source: 'plan' },
+  { id: 'g-cumin', name: 'Roasted Cumin Powder', category: 'Spices & Basics', quantity: '100g', checked: true, source: 'plan' },
+  { id: 'g-greek', name: 'High-Protein Curd', category: 'Protein & Dairy', quantity: '500g', checked: false, source: 'plan' },
+];
+
+export const INGREDIENT_CATEGORY_MAP: Record<string, GroceryCategory> = {
+  'Baby Spinach': 'Fresh Produce',
+  Tomatoes: 'Fresh Produce',
+  'Ripe Banana': 'Fresh Produce',
+  'Bell Pepper': 'Fresh Produce',
+  Lemon: 'Fresh Produce',
+  Paneer: 'Protein & Dairy',
+  'Curd / Yogurt': 'Protein & Dairy',
+  'Foxtail Millet': 'Grains & Lentils',
+  'Ragi Flour': 'Grains & Lentils',
+  'Yellow Moong Dal': 'Grains & Lentils',
+  'Rolled Oats': 'Grains & Lentils',
+  'Chia Seeds': 'Grains & Lentils',
+  'Millet Roti': 'Grains & Lentils',
+  'Makhana (Fox Nuts)': 'Spices & Basics',
+  'Roasted Cumin': 'Spices & Basics',
+  'Sourdough / Whole Wheat Bread': 'Grains & Lentils',
+};

@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  /* Signature vibrant emerald-teal-ocean brand palette */
+  --color-emerald-start: #10B981;
+  --color-teal-mid: #0D9488;
+  --color-ocean-blue: #0284C7;
+  --color-canvas: #F4F9F7;
+  --color-slate-ink: #0B1220;
+  --color-slate-muted: #526071;
+
+  /* Semantic tokens */
+  --color-success-bg: #ECFDF5;
+  --color-on-success-bg: #047857;
+  --color-info-bg: #EFF6FF;
+  --color-on-info-bg: #0369A1;
+  --color-warning-bg: #FFFBEB;
+  --color-on-warning-bg: #B45309;
+
+  /* Compatibility tokens */
+  --color-light-primary: #059669;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #D1FAE5;
+  --color-light-on-primary-container: #065F46;
+  --color-light-secondary: #0284C7;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E0F2FE;
+  --color-light-on-secondary-container: #075985;
+  --color-light-tertiary: #D97706;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FEF3C7;
+  --color-light-on-tertiary-container: #92400E;
+  --color-light-error: #DC2626;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FEE2E2;
+  --color-light-on-error-container: #991B1B;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F6F4;
+  --color-light-surface-container: #E6EFEC;
+  --color-light-on-surface: #0B1220;
+  --color-light-on-surface-variant: #526071;
+  --color-light-outline-variant: #D5E0DC;
+
+  /* Typography pairing: expressive display + crisp UI sans */
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  --font-title: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #0B1220;
+    background-color: #F4F9F7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luminous airy wellness canvas */
+.app-canvas {
+  background-color: #F4F9F7;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 8% -5%, rgba(16, 185, 129, 0.13), transparent 62%),
+    radial-gradient(ellipse 50% 40% at 95% 0%, rgba(2, 132, 199, 0.10), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 50% 105%, rgba(13, 148, 136, 0.08), transparent 65%);
+}
+
+/* Architectural elevated white surface (single-level depth) */
+.surface-card {
+  background-color: #FFFFFF;
+  box-shadow:
+    0 1px 2px rgba(6, 78, 59, 0.04),
+    0 10px 30px -14px rgba(6, 78, 59, 0.10);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+.surface-card-interactive {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
+}
+
+.surface-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(16, 185, 129, 0.28);
+  box-shadow:
+    0 4px 12px rgba(6, 78, 59, 0.05),
+    0 22px 42px -18px rgba(6, 78, 59, 0.18);
+}
+
+/* Rich signature emerald-teal-ocean focal hero surface */
+.hero-emerald {
+  background-color: #064E3B;
+  background-image:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(56, 189, 248, 0.28), transparent 58%),
+    radial-gradient(ellipse 70% 60% at 0% 100%, rgba(52, 211, 153, 0.24), transparent 55%),
+    linear-gradient(145deg, #064E3B 0%, #0F766E 56%, #0369A1 100%);
+  box-shadow:
+    0 18px 40px -18px rgba(6, 78, 59, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Crisp primary button & accent gradient */
+.brand-gradient {
+  background-image: linear-gradient(135deg, #059669 0%, #0D9488 55%, #0284C7 100%);
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(135deg, #059669 0%, #0D9488 55%, #0284C7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+input[type="range"] {
+  accent-color: #059669;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-in {
+  animation: viewEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast-in {
+  animation: toastSlideUp 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

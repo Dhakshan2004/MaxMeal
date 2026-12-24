@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding &amp; Goals Setup — NutriLens AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="71bb20e4dc97a34d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-start': '#10B981',
+        'teal-mid': '#14B8A6',
+        'ocean-blue': '#2563EB',
+        'ice-surface': '#F6FBFA',
+        'slate-ink': '#0F172A',
+        'slate-muted': '#475569',
+        'success-bg': '#ECFDF5',
+        'on-success-bg': '#065F46',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1E40AF',
+        'warning-bg': '#FFFBEB',
+        'on-warning-bg': '#92400E',
+        'light-primary': '#006948',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1FAE5',
+        'light-on-primary-container': '#064E3B',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBFA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F6FBFA',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F7F5',
+        'light-surface-container': '#EAEFEE',
+        'light-surface-container-high': '#E2EBE9',
+        'light-surface-container-highest': '#D8E4E2',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2EBE9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#68DBA9',
+        'dark-primary': '#68DBA9',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#005137',
+        'dark-on-primary-container': '#BEFFDC',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#003EA8',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#6E3900',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#070A0F',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#070A0F',
+        'dark-surface-dim': '#05070B',
+        'dark-surface-bright': '#1A2434',
+        'dark-surface-container-lowest': '#0D121B',
+        'dark-surface-container-low': '#131B28',
+        'dark-surface-container': '#1A2434',
+        'dark-surface-container-high': '#222E42',
+        'dark-surface-container-highest': '#2C3A52',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#2C3A52',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2C3A52',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#070A0F',
+        'dark-inverse-primary': '#006948',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-screen bg-light-surface-bright text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen flex flex-col overflow-x-hidden bg-gradient-to-br from-emerald-start/25 via-teal-mid/15 to-ocean-blue/30">
+    <div aria-hidden="true" class="pointer-events-none fixed -top-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-emerald-start/25 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed top-1/3 -right-32 w-[28rem] h-[28rem] rounded-full bg-ocean-blue/25 blur-3xl"></div>
+    <!-- Top Brand Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/80 backdrop-blur-md border-b border-light-outline-variant/40">
+      <div class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-emerald-start via-teal-mid to-ocean-blue flex items-center justify-center text-light-on-primary shadow-md">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">eco</span>
+          </div>
+          <div>
+            <span class="font-headline text-title-md text-light-on-surface block" data-design-text-token="title-md">NutriLens AI</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Constraint &amp; Macro Engine</span>
+          </div>
+        </div>
+        <a href="../weekly-meal-planner/WeeklyMealPlanner.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Skip to Planner</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Wizard Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left: Multi-step Wizard -->
+      <section class="lg:col-span-7 bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/60 shadow-lg rounded-2xl p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Stepper Header -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <span id="step-kicker" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Step 1 of 3 · Primary Goal</span>
+            <h1 id="step-title" class="font-headline text-headline-lg text-light-on-surface mt-gutter-xs" data-design-text-token="headline-lg">What are we optimizing for?</h1>
+          </div>
+          <div class="flex items-center gap-gutter-xs" aria-label="Wizard progress">
+            <span id="dot-1" class="w-8 h-2 rounded-full bg-light-primary transition-colors duration-state-change"></span>
+            <span id="dot-2" class="w-4 h-2 rounded-full bg-light-outline-variant transition-colors duration-state-change"></span>
+            <span id="dot-3" class="w-4 h-2 rounded-full bg-light-outline-variant transition-colors duration-state-change"></span>
+          </div>
+        </div>
+
+        <!-- Step 1: Primary Goal -->
+        <div id="wizard-step-1" class="flex flex-col gap-gutter-md">
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Your goal sets the deterministic calorie and macro split before any AI recipe selection runs.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup" aria-label="Primary nutrition goal">
+            <button type="button" data-goal="Fat Loss" class="goal-card text-left p-gutter-lg rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">trending_down</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">-350 kcal</span>
+              </div>
+              <span class="font-title text-title-md text-light-on-surface mt-gutter-xs" data-design-text-token="title-md">Fat Loss</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">High satiety fiber &amp; lean protein deficit.</span>
+            </button>
+
+            <button type="button" data-goal="Muscle Gain" class="goal-card text-left p-gutter-lg rounded-lg border-2 border-light-primary bg-light-primary-container/30 transition-colors duration-state-change flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">fitness_center</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">High Protein</span>
+              </div>
+              <span class="font-title text-title-md text-light-on-surface mt-gutter-xs" data-design-text-token="title-md">Muscle Gain</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">+250 kcal lean surplus with 1.8g/kg protein.</span>
+            </button>
+
+            <button type="button" data-goal="Maintenance" class="goal-card text-left p-gutter-lg rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">balance</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Balanced</span>
+              </div>
+              <span class="font-title text-title-md text-light-on-surface mt-gutter-xs" data-design-text-token="title-md">Maintenance</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Weight stability with flexible weekend meals.</span>
+            </button>
+
+            <button type="button" data-goal="Steady Energy" class="goal-card text-left p-gutter-lg rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">bolt</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Low GI</span>
+              </div>
+              <span class="font-title text-title-md text-light-on-surface mt-gutter-xs" data-design-text-token="title-md">Steady Energy</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Slow-release millets &amp; lentils for focus sprints.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Diet & Staples -->
+        <div id="wizard-step-2" class="flex flex-col gap-gutter-lg" hidden>
+          <div>
+            <span class="font-label text-label-lg text-light-on-surface block mb-gutter-sm" data-design-text-token="label-lg">Dietary Preference</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <button type="button" data-diet="Vegetarian" class="diet-pill px-gutter-md py-gutter-sm rounded-md border-2 border-light-primary bg-light-primary-container/40 font-label text-label-md text-light-on-primary-container">Vegetarian</button>
+              <button type="button" data-diet="Eggetarian" class="diet-pill px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface-variant">Eggetarian</button>
+              <button type="button" data-diet="Non-Vegetarian" class="diet-pill px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface-variant">Non-Veg</button>
+              <button type="button" data-diet="Vegan" class="diet-pill px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface-variant">Vegan</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="font-label text-label-lg text-light-on-surface block mb-gutter-sm" data-design-text-token="label-lg">Preferred Kitchen Staples</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button type="button" class="staple-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Millets (Foxtail / Ragi)</button>
+              <button type="button" class="staple-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Lentils &amp; Dal</button>
+              <button type="button" class="staple-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Rolled Oats</button>
+              <button type="button" class="staple-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/60 font-label text-label-md">Brown / White Rice</button>
+              <button type="button" class="staple-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Local Seasonal Veg</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="allergy-input" class="font-label text-label-lg text-light-on-surface block mb-gutter-xs" data-design-text-token="label-lg">Allergies or Dislikes</label>
+            <input id="allergy-input" type="text" value="Peanuts, brinjal" placeholder="e.g., Peanuts, mushrooms, shellfish" class="w-full rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+          </div>
+        </div>
+
+        <!-- Step 3: Time, Household & Budget -->
+        <div id="wizard-step-3" class="flex flex-col gap-gutter-lg" hidden>
+          <div>
+            <span class="font-label text-label-lg text-light-on-surface block mb-gutter-sm" data-design-text-token="label-lg">Daily Cooking Time Limit</span>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" data-time="15 min" class="time-pill px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface-variant">15 min Quick</button>
+              <button type="button" data-time="30 min" class="time-pill px-gutter-md py-gutter-sm rounded-md border-2 border-light-primary bg-light-primary-container/40 font-label text-label-md text-light-on-primary-container">30 min Standard</button>
+              <button type="button" data-time="Batch Prep" class="time-pill px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface-variant">Batch Prep</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div>
+              <label for="household-select" class="font-label text-label-lg text-light-on-surface block mb-gutter-xs" data-design-text-token="label-lg">Household Size</label>
+              <select id="household-select" class="w-full rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                <option value="1">1 Serving (Solo / Hostel)</option>
+                <option value="2" selected>2 Servings (Couple / Roommates)</option>
+                <option value="3">3 Servings</option>
+                <option value="4">4 Servings (Family)</option>
+              </select>
+            </div>
+            <div>
+              <label for="budget-select" class="font-label text-label-lg text-light-on-surface block mb-gutter-xs" data-design-text-token="label-lg">Weekly Budget Tier</label>
+              <select id="budget-select" class="w-full rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                <option value="Student / Saver">Student / Saver (Local staples)</option>
+                <option value="Balanced" selected>Balanced (Everyday fresh)</option>
+                <option value="Premium">Premium (Specialty &amp; organic)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wizard Navigation Footer -->
+        <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant/30">
+          <button id="prev-step-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg disabled:opacity-40" disabled>
+            <span data-design-text-token="label-lg">Back</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="next-step-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary shadow-md hover:opacity-95 transition-opacity duration-state-change">
+              <span id="next-step-label" class="font-label text-label-lg" data-design-text-token="label-lg">Continue</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Right: Deterministic Macro Engine Live Preview -->
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/60 shadow-lg rounded-2xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Deterministic Math Layer</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface mt-gutter-xs" data-design-text-token="headline-md">Daily Target</h2>
+            </div>
+            <span class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+          </header>
+
+          <div class="p-gutter-lg rounded-xl bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary flex items-center justify-between gap-gutter-md shadow-md">
+            <div>
+              <span class="font-label text-label-md block opacity-90" data-design-text-token="label-md">Daily Energy Budget</span>
+              <span id="calc-kcal" class="font-headline text-headline-lg tabular-nums block mt-gutter-xs" data-design-text-token="headline-lg">2,350 kcal</span>
+            </div>
+            <span id="calc-goal-badge" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm" data-design-text-token="label-sm">Muscle Gain</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg bg-light-secondary-container/50 border border-light-secondary/20 text-center">
+              <span class="font-label text-label-sm text-light-on-secondary-container block" data-design-text-token="label-sm">Protein</span>
+              <span id="calc-protein" class="font-headline text-headline-md text-light-on-surface tabular-nums block mt-gutter-xs" data-design-text-token="headline-md">142g</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">24%</span>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-light-primary-container/50 border border-light-primary/20 text-center">
+              <span class="font-label text-label-sm text-light-on-primary-container block" data-design-text-token="label-sm">Carbs</span>
+              <span id="calc-carbs" class="font-headline text-headline-md text-light-on-surface tabular-nums block mt-gutter-xs" data-design-text-token="headline-md">295g</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">50%</span>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-light-tertiary-container/50 border border-light-tertiary/20 text-center">
+              <span class="font-label text-label-sm text-light-on-tertiary-container block" data-design-text-token="label-sm">Fats</span>
+              <span id="calc-fats" class="font-headline text-headline-md text-light-on-surface tabular-nums block mt-gutter-xs" data-design-text-token="headline-md">67g</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">26%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Diet Filter</span>
+              <span id="summary-diet" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Vegetarian</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Prep Window</span>
+              <span id="summary-time" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">30 min Standard</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Portion Multiplier</span>
+              <span id="summary-servings" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">2 Servings</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const MACRO_PRESETS = {
+        'Fat Loss': { kcal: 1750, p: 125, c: 175, f: 58 },
+        'Muscle Gain': { kcal: 2350, p: 142, c: 295, f: 67 },
+        'Maintenance': { kcal: 2050, p: 115, c: 255, f: 64 },
+        'Steady Energy': { kcal: 1950, p: 105, c: 245, f: 62 }
+      };
+
+      const state = {
+        step: 1,
+        goal: 'Muscle Gain',
+        diet: 'Vegetarian',
+        timeLimit: '30 min',
+        servings: 2
+      };
+
+      function updateMacros() {
+        const m = MACRO_PRESETS[state.goal] || MACRO_PRESETS['Muscle Gain'];
+        document.getElementById('calc-kcal').textContent = m.kcal.toLocaleString() + ' kcal';
+        document.getElementById('calc-protein').textContent = m.p + 'g';
+        document.getElementById('calc-carbs').textContent = m.c + 'g';
+        document.getElementById('calc-fats').textContent = m.f + 'g';
+        document.getElementById('calc-goal-badge').textContent = state.goal;
+        document.getElementById('summary-diet').textContent = state.diet;
+        document.getElementById('summary-time').textContent = state.timeLimit;
+        document.getElementById('summary-servings').textContent = state.servings + (state.servings === 1 ? ' Serving' : ' Servings');
+      }
+
+      function renderStep() {
+        [1, 2, 3].forEach((n) => {
+          const el = document.getElementById('wizard-step-' + n);
+          const dot = document.getElementById('dot-' + n);
+          if (n === state.step) {
+            el.removeAttribute('hidden');
+            dot.className = 'w-8 h-2 rounded-full bg-light-primary transition-colors duration-state-change';
+          } else {
+            el.setAttribute('hidden', '');
+            dot.className = 'w-4 h-2 rounded-full bg-light-outline-variant transition-colors duration-state-change';
+          }
+        });
+        const kickers = {
+          1: 'Step 1 of 3 · Primary Goal',
+          2: 'Step 2 of 3 · Diet & Staples',
+          3: 'Step 3 of 3 · Time & Household'
+        };
+        const titles = {
+          1: 'What are we optimizing for?',
+          2: 'Set your kitchen preferences',
+          3: 'Match your daily schedule'
+        };
+        document.getElementById('step-kicker').textContent = kickers[state.step];
+        document.getElementById('step-title').textContent = titles[state.step];
+        document.getElementById('prev-step-btn').disabled = state.step === 1;
+        document.getElementById('next-step-label').textContent = state.step === 3 ? 'Build My Weekly Plan' : 'Continue';
+      }
+
+      document.querySelectorAll('.goal-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.goal = btn.dataset.goal;
+          document.querySelectorAll('.goal-card').forEach((b) => {
+            b.className = 'goal-card text-left p-gutter-lg rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest hover:border-light-primary transition-colors duration-state-change flex flex-col gap-gutter-xs';
+          });
+          btn.className = 'goal-card text-left p-gutter-lg rounded-lg border-2 border-light-primary bg-light-primary-container/30 transition-colors duration-state-change flex flex-col gap-gutter-xs';
+          updateMacros();
+        });
+      });
+
+      document.querySelectorAll('.diet-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.diet = btn.dataset.diet;
+          document.querySelectorAll('.diet-pill').forEach((b) => {
+            b.className = 'diet-pill px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface-variant';
+          });
+          btn.className = 'diet-pill px-gutter-md py-gutter-sm rounded-md border-2 border-light-primary bg-light-primary-container/40 font-label text-label-md text-light-on-primary-container';
+          updateMacros();
+        });
+      });
+
+      document.querySelectorAll('.staple-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const active = btn.classList.contains('bg-light-primary');
+          if (active) {
+            btn.className = 'staple-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/60 font-label text-label-md';
+          } else {
+            btn.className = 'staple-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+          }
+        });
+      });
+
+      document.querySelectorAll('.time-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.timeLimit = btn.dataset.time;
+          document.querySelectorAll('.time-pill').forEach((b) => {
+            b.className = 'time-pill px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface-variant';
+          });
+          btn.className = 'time-pill px-gutter-md py-gutter-sm rounded-md border-2 border-light-primary bg-light-primary-container/40 font-label text-label-md text-light-on-primary-container';
+          updateMacros();
+        });
+      });
+
+      document.getElementById('household-select').addEventListener('change', (e) => {
+        state.servings = Number(e.target.value) || 2;
+        updateMacros();
+      });
+
+      document.getElementById('prev-step-btn').addEventListener('click', () => {
+        if (state.step > 1) {
+          state.step -= 1;
+          renderStep();
+        }
+      });
+
+      document.getElementById('next-step-btn').addEventListener('click', () => {
+        if (state.step < 3) {
+          state.step += 1;
+          renderStep();
+        } else {
+          try {
+            localStorage.setItem('nutrilens_profile', JSON.stringify(state));
+          } catch {}
+          const btn = document.getElementById('next-step-btn');
+          btn.outerHTML = '<a href="../weekly-meal-planner/WeeklyMealPlanner.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary shadow-md hover:opacity-95 transition-opacity duration-state-change"><span class="font-label text-label-lg" data-design-text-token="label-lg">Open Weekly Planner</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>';
+        }
+      });
+
+      updateMacros();
+    })();
+  </script>
+
+
+</body></html>

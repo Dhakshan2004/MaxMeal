@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snap-to-Meal (Pantry Rescue) — NutriLens AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="71bb20e4dc97a34d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-start': '#10B981',
+        'teal-mid': '#14B8A6',
+        'ocean-blue': '#2563EB',
+        'ice-surface': '#F6FBFA',
+        'slate-ink': '#0F172A',
+        'slate-muted': '#475569',
+        'success-bg': '#ECFDF5',
+        'on-success-bg': '#065F46',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1E40AF',
+        'warning-bg': '#FFFBEB',
+        'on-warning-bg': '#92400E',
+        'light-primary': '#006948',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1FAE5',
+        'light-on-primary-container': '#064E3B',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBFA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F6FBFA',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F7F5',
+        'light-surface-container': '#EAEFEE',
+        'light-surface-container-high': '#E2EBE9',
+        'light-surface-container-highest': '#D8E4E2',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2EBE9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#68DBA9',
+        'dark-primary': '#68DBA9',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#005137',
+        'dark-on-primary-container': '#BEFFDC',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#003EA8',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#6E3900',
+        'dark-on-tertiary-container': '#FFDCC3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#070A0F',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#070A0F',
+        'dark-surface-dim': '#05070B',
+        'dark-surface-bright': '#1A2434',
+        'dark-surface-container-lowest': '#0D121B',
+        'dark-surface-container-low': '#131B28',
+        'dark-surface-container': '#1A2434',
+        'dark-surface-container-high': '#222E42',
+        'dark-surface-container-highest': '#2C3A52',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#2C3A52',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#2C3A52',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#070A0F',
+        'dark-inverse-primary': '#006948',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-screen bg-light-surface-bright text-light-on-surface font-body antialiased pb-20 md:pb-0">
+  <div class="relative min-h-screen flex flex-col overflow-x-hidden bg-gradient-to-br from-emerald-start/25 via-teal-mid/15 to-ocean-blue/30">
+    <div aria-hidden="true" class="pointer-events-none fixed -top-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-emerald-start/25 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed top-1/3 -right-32 w-[28rem] h-[28rem] rounded-full bg-ocean-blue/25 blur-3xl"></div>
+    <!-- Shared App Shell Navbar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/85 backdrop-blur-md border-b border-light-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <a href="../weekly-meal-planner/WeeklyMealPlanner.html" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-r from-emerald-start via-teal-mid to-ocean-blue flex items-center justify-center text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+          </div>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">NutriLens AI</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container-low border border-light-outline-variant/40">
+          <a href="../onboarding-goals/OnboardingGoals.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">Goals</span>
+          </a>
+          <a href="../weekly-meal-planner/WeeklyMealPlanner.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md">Weekly Planner</span>
+          </a>
+          <a href="../snap-to-meal/SnapToMeal.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-md">Snap-to-Meal</span>
+          </a>
+          <a href="../pantry-expiry-radar/PantryExpiryRadar.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-md">Pantry Radar</span>
+          </a>
+          <a href="../smart-grocery-list/SmartGroceryList.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-md">Grocery List</span>
+          </a>
+        </nav>
+
+        <a href="../snap-to-meal/SnapToMeal.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary shadow-md hover:opacity-95 transition-opacity duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Cook What I Have</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-xl">
+      <!-- Top Section: Dropzone + AI Detection -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Left 5 cols: Multi-image upload / preview -->
+        <div class="lg:col-span-5 bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/60 shadow-lg rounded-2xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Snap-to-Meal Rescue</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Upload 1–3 photos of your fridge shelf, millets, or produce.</p>
+          </div>
+
+          <label for="photo-upload" class="border-2 border-dashed border-light-primary/40 rounded-2xl p-gutter-md bg-light-surface-container-low/60 hover:bg-light-primary-container/20 cursor-pointer flex flex-col items-center justify-center gap-gutter-sm text-center transition-colors duration-state-change">
+            <img id="preview-main" src="https://lh3.googleusercontent.com/aida/ALJJyrDXVQyEgOlyaVdR3iH_MpM3yL8oJe44sjhusHrwxLdMNOLTQ8PhFtIzt8Ytd1LTOlkB0PD2Nm4TViVYIQWuOqitbSvs8dCByt8kCfJPkQR0eTvMPuk8AXveWGuLegFIf-ixzMWCmmpbHWsBzIiWCfgQaGIRAsllFqkUW0-KEgDyc3AzpkcSHU1DpRRCFAAR05WE9o73F52WwhIFwawPEy6g4nEjqh50motg7efZHlT--7HPkYCJRp5n" alt="Detected kitchen ingredients on marble counter" class="w-full h-44 object-cover rounded-lg" data-stitch-original-src="073eb9361d7e9af7===../../images/pantry_counter.jpg">
+            <div class="flex items-center gap-gutter-xs text-light-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
+              <span>Add or Replace Pantry Photo (1/3)</span>
+            </div>
+            <input id="photo-upload" type="file" accept="image/*" multiple class="sr-only">
+          </label>
+        </div>
+
+        <!-- Right 7 cols: Detected Ingredients + Basics -->
+        <div class="lg:col-span-7 bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/60 shadow-lg rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Detected Ingredients</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">AI Vision Ready</span>
+            </div>
+
+            <div id="detected-chips" class="flex flex-wrap gap-gutter-sm">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <input id="add-staple-input" type="text" placeholder="Add unpictured staple (e.g., Curd, Green Chili)..." class="min-w-0 flex-1 rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+              <button id="add-staple-btn" type="button" class="shrink-0 px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-md">Add</button>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-light-outline-variant/30 flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant">Kitchen Basics Included:</span>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <button type="button" class="basic-toggle px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Oil &amp; Ghee</button>
+              <button type="button" class="basic-toggle px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Salt &amp; Spices</button>
+              <button type="button" class="basic-toggle px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Curd / Yogurt</button>
+              <button type="button" class="basic-toggle px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Water</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ranked Recipe Suggestions -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ranked Rescue Meals</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Sorted by pantry match &amp; prep speed</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Option 1: 100% Pantry Match -->
+          <article class="h-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/60 shadow-lg rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">100% Pantry Match</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">15 min</span>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCB7rExRF_dL8caQ0qUo-app2w73oZPXpii6yWQ_Sk9JmHlOE8ry7_2rOISvJBdm0N1hXOqgLEMYqKXj9I8yE8hnaDmyv586VwNrsMLe45B0BhEmTG9EOUCPhyd4G7cnb95ellVuzkkubNY2UrYcBgPVOCrcd2xNER7zImCjogdKqYPYDJVv9xRI0YPdIIEtZnrhRpYDNItGpuj16_9rK8oPorr2QdMiiuCsx6v07WBk6uOki4" alt="Ragi Spinach Tawa Chilla" class="w-full h-36 object-cover rounded-lg" data-stitch-original-src="3ee917df1c281bc2===../../images/ragi_chilla.jpg">
+              <h3 class="font-title text-title-md text-light-on-surface">Ragi &amp; Spinach Tawa Chilla</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">390 kcal · 18g Protein · 52g Carbs</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Tip: Whisk curd into ragi flour for a softer, crisp-edged crepe without eggs.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30">
+              <button type="button" data-prep="Ragi &amp; Spinach Tawa Chilla" class="prep-btn flex-1 px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-md">1-Pan Prep Mode</button>
+              <button type="button" class="log-btn px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container">Log Meal</button>
+            </div>
+          </article>
+
+          <!-- Option 2: Missing 1 Staple -->
+          <article class="h-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/60 shadow-lg rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Missing 1 Staple: Moong</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">22 min</span>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqz7uRkjP5PAZ8s9sNO5L8SJ3p4IZXmfMC-r1vM24OloUz_0Ne8p0wnLciylv0L9tuEI7zDBOsqY0zLBL7KJ1C5UcI_I_AkIQEGCuz4UstKoytLo2SJ3oCrUNLS2UBhHsfVXgQgn0G4Dr4_-uFE_3YUbpOnvkxMGbaADqlkY8gsBFYHPJ51foxzsDHuju-Y-H4zw1KBCaMQpRM9Uzlsea7hrgAK9gPvw3KFoEMWW8PP4QG52XOzacl" alt="Foxtail Millet Spinach Khichdi" class="w-full h-36 object-cover rounded-lg" data-stitch-original-src="ef25c44413e4af7a===../../images/millet_khichdi.jpg">
+              <h3 class="font-title text-title-md text-light-on-surface">Foxtail Millet Spinach Khichdi</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">480 kcal · 22g Protein · 64g Carbs</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Substitution: Swap yellow moong dal with masoor dal or cooked chickpeas if on hand.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30">
+              <button type="button" data-prep="Foxtail Millet Spinach Khichdi" class="prep-btn flex-1 px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-md">1-Pan Prep Mode</button>
+              <button type="button" class="log-btn px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container">Log Meal</button>
+            </div>
+          </article>
+
+          <!-- Option 3: Fastest Cook Time -->
+          <article class="h-full bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant/60 shadow-lg rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Fastest: 7 Min</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">7 min</span>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXVQyEgOlyaVdR3iH_MpM3yL8oJe44sjhusHrwxLdMNOLTQ8PhFtIzt8Ytd1LTOlkB0PD2Nm4TViVYIQWuOqitbSvs8dCByt8kCfJPkQR0eTvMPuk8AXveWGuLegFIf-ixzMWCmmpbHWsBzIiWCfgQaGIRAsllFqkUW0-KEgDyc3AzpkcSHU1DpRRCFAAR05WE9o73F52WwhIFwawPEy6g4nEjqh50motg7efZHlT--7HPkYCJRp5n" alt="Banana Ragi Protein Bowl" class="w-full h-36 object-cover rounded-lg" data-stitch-original-src="073eb9361d7e9af7===../../images/pantry_counter.jpg">
+              <h3 class="font-title text-title-md text-light-on-surface">Warm Banana Ragi Porridge</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">340 kcal · 14g Protein · 56g Carbs</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Tip: Mash ripe banana directly into warm ragi slurry for zero added sugar.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30">
+              <button type="button" data-prep="Warm Banana Ragi Porridge" class="prep-btn flex-1 px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-md">1-Pan Prep Mode</button>
+              <button type="button" class="log-btn px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container">Log Meal</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest/95 backdrop-blur-md border-t border-light-outline-variant/50 px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs">
+      <a href="../weekly-meal-planner/WeeklyMealPlanner.html" class="flex flex-col items-center py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+        <span class="font-label text-label-sm">Planner</span>
+      </a>
+      <a href="../snap-to-meal/SnapToMeal.html" class="flex flex-col items-center py-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+        <span class="font-label text-label-sm">Snap</span>
+      </a>
+      <a href="../pantry-expiry-radar/PantryExpiryRadar.html" class="flex flex-col items-center py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-sm">Pantry</span>
+      </a>
+      <a href="../smart-grocery-list/SmartGroceryList.html" class="flex flex-col items-center py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+        <span class="font-label text-label-sm">Grocery</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- 1-Pan / Tawa Prep Mode Modal -->
+  <dialog id="prep-modal" class="rounded-2xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/50 shadow-2xl p-gutter-xl max-w-lg w-full backdrop:bg-light-inverse-surface/40 backdrop:backdrop-blur-sm">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <span class="font-label text-label-sm text-light-primary uppercase">1-Pan / Tawa Prep Mode</span>
+        <h2 id="prep-modal-title" class="font-headline text-headline-md text-light-on-surface">Ragi &amp; Spinach Tawa Chilla</h2>
+      </div>
+      <button id="close-prep-modal" type="button" aria-label="Close dialog" class="w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface-variant inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+      <div class="p-gutter-md rounded-xl bg-gradient-to-r from-emerald-start via-teal-mid to-ocean-blue text-light-on-primary flex items-center justify-between">
+        <div>
+          <span class="font-label text-label-sm block opacity-90">Built-in Cook Timer</span>
+          <span id="timer-display" class="font-headline text-headline-lg tabular-nums">03:00</span>
+        </div>
+        <button id="timer-toggle" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Start Timer</button>
+      </div>
+
+      <ol class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant list-decimal pl-5">
+        <li>Whisk ragi flour, finely chopped spinach, tomato, and curd into a smooth batter.</li>
+        <li>Heat a lightly oiled tawa on medium flame and spread a thin ladle of batter.</li>
+        <li>Cook 3 minutes per side until crisp at the edges, then serve warm.</li>
+      </ol>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/30">
+      <button id="modal-log-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">Log to Today&#39;s Plan</button>
+    </footer>
+  </dialog>
+
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-6 z-50 px-gutter-lg py-gutter-sm rounded-lg bg-light-inverse-surface text-light-inverse-on-surface shadow-xl font-label text-label-md" hidden></div>
+
+  <script>
+    (function () {
+      const detected = [
+        { name: 'Foxtail Millet', conf: '94%' },
+        { name: 'Ragi Flour', conf: '88%' },
+        { name: 'Spinach', conf: '91%' },
+        { name: 'Banana', conf: '96%' },
+        { name: 'Tomato', conf: '89%' }
+      ];
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.removeAttribute('hidden');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.setAttribute('hidden', ''), 2400);
+      }
+
+      function renderChips() {
+        const wrap = document.getElementById('detected-chips');
+        wrap.innerHTML = detected.map((item, idx) => `
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span>${item.name}</span>
+            <span class="text-label-sm opacity-80 tabular-nums">${item.conf}</span>
+            <button type="button" data-idx="${idx}" aria-label="Remove ${item.name}" class="remove-chip ml-gutter-xs hover:opacity-70">×</button>
+          </span>
+        `).join('');
+
+        wrap.querySelectorAll('.remove-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            detected.splice(Number(btn.dataset.idx), 1);
+            renderChips();
+          });
+        });
+      }
+
+      document.getElementById('add-staple-btn').addEventListener('click', () => {
+        const inp = document.getElementById('add-staple-input');
+        const val = inp.value.trim();
+        if (val) {
+          detected.push({ name: val, conf: 'Manual' });
+          inp.value = '';
+          renderChips();
+        }
+      });
+
+      document.querySelectorAll('.basic-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const on = btn.classList.contains('bg-light-secondary-container');
+          btn.className = on
+            ? 'basic-toggle px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm'
+            : 'basic-toggle px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
+        });
+      });
+
+      const modal = document.getElementById('prep-modal');
+      let timerSec = 180;
+      let timerId = null;
+
+      function updateTimerUI() {
+        const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+        const s = String(timerSec % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${m}:${s}`;
+      }
+
+      document.querySelectorAll('.prep-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('prep-modal-title').textContent = btn.dataset.prep;
+          timerSec = 180;
+          updateTimerUI();
+          modal.showModal();
+        });
+      });
+
+      document.getElementById('close-prep-modal').addEventListener('click', () => {
+        clearInterval(timerId);
+        timerId = null;
+        modal.close();
+      });
+
+      document.getElementById('timer-toggle').addEventListener('click', (e) => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          e.target.textContent = 'Resume Timer';
+        } else {
+          e.target.textContent = 'Pause Timer';
+          timerId = setInterval(() => {
+            if (timerSec > 0) {
+              timerSec -= 1;
+              updateTimerUI();
+            } else {
+              clearInterval(timerId);
+              timerId = null;
+              showToast('Flip or serve! Timer complete.');
+            }
+          }, 1000);
+        }
+      });
+
+      document.querySelectorAll('.log-btn').forEach((btn) => {
+        btn.addEventListener('click', () => showToast("Logged to Today's Plan!"));
+      });
+
+      document.getElementById('modal-log-btn').addEventListener('click', () => {
+        modal.close();
+        showToast("Logged to Today's Plan!");
+      });
+
+      renderChips();
+    })();
+  </script>
+
+
+</body></html>

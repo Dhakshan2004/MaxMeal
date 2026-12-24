@@ -1,0 +1,6 @@
+{
+  "name": "NutriLens AI",
+  "description": "Smart weekly meal planner, macro goal engine, pantry expiry radar, and AI-powered Snap-to-Meal kitchen rescue assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
